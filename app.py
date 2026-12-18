@@ -2,6 +2,7 @@
 import html
 
 import gradio as gr
+from fastapi import FastAPI
 import pandas as pd
 
 from model_ai import DetektorPesan
@@ -307,5 +308,14 @@ with gr.Blocks(title="Waspi - Deteksi Pesan Penipuan", delete_cache=(600, 600), 
     with gr.Tab("⚖️ Etika AI"):
         gr.HTML(HTML_ETIKA)
 
+# Integrasi Gradio dengan FastAPI untuk deployment di Vercel.
+# Vercel mencari variabel tingkat atas bernama "app".
+app = gr.mount_gradio_app(
+    FastAPI(),
+    demo,
+    path="/"
+)
+
+# Menjalankan aplikasi secara lokal tetap menggunakan Gradio.
 if __name__ == "__main__":
     demo.launch(theme=TEMA, css=CSS, js=JS_TERANG)
